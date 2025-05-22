@@ -9,8 +9,8 @@
 #include "autoware_auto_vehicle_msgs/msg/gear_report.hpp"
 #include "autoware_auto_vehicle_msgs/msg/steering_report.hpp"
 
-#include "can_interface_custom/controlcan.h"
-#include "can_interface_custom/can_param.hpp"
+#include "aion_interface/controlcan.h"
+#include "aion_interface/can_param.hpp"
 
 #include <iostream>
 #include <cstdio>

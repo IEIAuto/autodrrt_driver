@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(can_interface_custom)
+project(aion_interface)
 
 ####################################################################
 # Default to C99
@@ -31,8 +31,8 @@ include_directories(
   ${EIGEN3_INCLUDE_DIRS}
 )
 
-add_library(can_interface_custom SHARED
-  src/can_interface_custom.cpp
+add_library(aion_interface SHARED
+  src/aion_interface.cpp
 )
 
 set(lib_dependencies
@@ -41,24 +41,24 @@ set(lib_dependencies
   autoware_auto_control_msgs
   autoware_auto_vehicle_msgs
 )
-ament_target_dependencies(can_interface_custom ${lib_dependencies})
-target_link_libraries(can_interface_custom ${PROJECT_SOURCE_DIR}/lib/libcontrolcan.so)
+ament_target_dependencies(aion_interface ${lib_dependencies})
+target_link_libraries(aion_interface ${PROJECT_SOURCE_DIR}/lib/libcontrolcan.so)
 ##########################################################################
 
 # build exe ##############################################################
-add_executable(can_interface_custom_node src/can_interface_custom_node.cpp)
-ament_target_dependencies(can_interface_custom_node ${lib_dependencies})
-target_link_libraries(can_interface_custom_node can_interface_custom)
+add_executable(aion_interface_node src/aion_interface_node.cpp)
+ament_target_dependencies(aion_interface_node ${lib_dependencies})
+target_link_libraries(aion_interface_node aion_interface)
 ###########################################################################
 
 # install ##################################################################
 install(TARGETS
-  can_interface_custom_node
+  aion_interface_node
   RUNTIME DESTINATION lib/${PROJECT_NAME}   #程序运行的时候调用install中的路径
 )
 
 install(TARGETS
-  can_interface_custom
+  aion_interface
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib
   RUNTIME DESTINATION bin

@@ -1,4 +1,4 @@
-#include "can_interface_custom/can_interface_custom.hpp"
+#include "aion_interface/aion_interface.hpp"
 
 AionInterface::AionInterface(const std::string & node_name, const rclcpp::NodeOptions & node_options)
 : rclcpp::Node(node_name, node_options),
@@ -7,9 +7,9 @@ AionInterface::AionInterface(const std::string & node_name, const rclcpp::NodeOp
   command_dt_(declare_parameter("command_dt", 1.0)),
   base_frame_id_(declare_parameter("base_frame_id", "base_link"))
 {
-    RCLCPP_INFO(this->get_logger(), "[%s] the param pub_rate_ value is... %lf", "can_interface_custom", pub_rate_);
-    RCLCPP_INFO(this->get_logger(), "[%s] the param report_dt_ value is... %lf", "can_interface_custom", report_dt_);
-    RCLCPP_INFO(this->get_logger(), "[%s] the param command_dt_ value is... %lf", "can_interface_custom", command_dt_);
+    RCLCPP_INFO(this->get_logger(), "[%s] the param pub_rate_ value is... %lf", "aion_interface", pub_rate_);
+    RCLCPP_INFO(this->get_logger(), "[%s] the param report_dt_ value is... %lf", "aion_interface", report_dt_);
+    RCLCPP_INFO(this->get_logger(), "[%s] the param command_dt_ value is... %lf", "aion_interface", command_dt_);
     checkCanCardStatus();
 
     /* subscribers */
