@@ -1,5 +1,7 @@
 # AutoDRRT 数据驱动层（`autodrrt_driver`）
 
+本仓库为 [AutoDRRT](https://github.com/IEIAuto/AutoDRRT) 的子仓库。
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 面向 **AutoDRRT 4.0** 的板端传感器与在环测试（HIL）驱动仓库，适用于 NVIDIA Jetson Orin / Thor 与 x86 Linux 平台。
@@ -21,9 +23,7 @@ autodrrt_driver/
 ├── can/
 │   └── aion_interface/       # 车辆 CAN 底盘线控接口（Aion）
 ├── serial/                   # 串口通信基础库与驱动
-├── hil/                      # HIL 硬件在环启动脚本与车辆接口（已加 COLCON_IGNORE）
-└── .github/
-    └── CODEOWNERS            # * @IEIAuto/maintainers
+└── hil/                      # HIL 硬件在环启动脚本与车辆接口（已加 COLCON_IGNORE）
 ```
 
 > 说明：地平线 J6 专属板端驱动位于 [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6)（`board/01_drivers/`）。上游 `rslidar_msg` / `rslidar_sdk` 由主仓 `AutoDRRT/repos/third_party.repos` 统一管理。
@@ -37,7 +37,3 @@ source install/setup.bash
 ```
 
 HIL 硬件在环启动脚本参见 `hil/` 目录（`start_can.sh`、`start_gnss.sh`、`start_lidar.sh`、`start_sensor.sh`）。
-
-## 维护团队
-
-由 `@IEIAuto/maintainers` 维护（见 [`.github/CODEOWNERS`](.github/CODEOWNERS)）。所有变更请通过功能分支与 Pull Request 提交。

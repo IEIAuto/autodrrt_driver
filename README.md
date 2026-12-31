@@ -1,5 +1,7 @@
 # AutoDRRT Drivers (`autodrrt_driver`)
 
+This repository is a sub-repository of [AutoDRRT](https://github.com/IEIAuto/AutoDRRT).
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 On-board sensor and hardware-in-the-loop (HIL) drivers for **AutoDRRT 4.0** (NVIDIA Jetson Orin / Thor and x86 Linux platforms).
@@ -21,9 +23,7 @@ autodrrt_driver/
 ├── can/
 │   └── aion_interface/       # Vehicle CAN chassis interface (Aion)
 ├── serial/                   # Serial communication utilities
-├── hil/                      # Hardware-in-the-loop launcher scripts & vehicle interface (COLCON_IGNORE)
-└── .github/
-    └── CODEOWNERS            # * @IEIAuto/maintainers
+└── hil/                      # Hardware-in-the-loop launcher scripts & vehicle interface (COLCON_IGNORE)
 ```
 
 > Note: Horizon J6 board-specific drivers are maintained in [`IEIAuto/autodrrt_j6`](https://github.com/IEIAuto/autodrrt_j6) (`board/01_drivers/`). Upstream `rslidar_msg` / `rslidar_sdk` are managed via `AutoDRRT/repos/third_party.repos`.
@@ -37,7 +37,3 @@ source install/setup.bash
 ```
 
 For HIL testing, see the scripts under `hil/` (`start_can.sh`, `start_gnss.sh`, `start_lidar.sh`, `start_sensor.sh`).
-
-## Maintainer Team
-
-Owned by `@IEIAuto/maintainers` (see [`.github/CODEOWNERS`](.github/CODEOWNERS)). All changes must be submitted via feature branches and Pull Requests.
